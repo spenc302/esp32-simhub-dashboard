@@ -149,3 +149,11 @@ void ui_update_page3(int eng_temp, int fuel, int fl, int fr, int rl, int rr) {
     lv_label_set_text_fmt(p3_tires[2], "%d C", rl);
     lv_label_set_text_fmt(p3_tires[3], "%d C", rr);
 }
+
+#ifdef LVGL_SIMULATOR
+void ui_sim_select_page(uint8_t page) {
+    if (page > 2) page = 2;
+    lv_obj_set_tile_id(tileview, page, 0, LV_ANIM_OFF);
+    lv_refr_now(NULL);
+}
+#endif
