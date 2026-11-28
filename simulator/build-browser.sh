@@ -28,7 +28,7 @@ source "${EMSDK}/emsdk_env.sh"
 cp "${ROOT}/simulator/main.cpp" "${UPSTREAM}/dashboard_preview_main.cpp"
 cp "${ROOT}/simulator/include/Arduino.h" "${UPSTREAM}/Arduino.h"
 cp "${ROOT}/dashboard/src/UI/ui_manager.cpp" "${UPSTREAM}/ui_manager.cpp"
-cp "${ROOT}/dashboard/src/UI/ui_manager.h" "${UPSTREAM}/UI_ui_manager.h"
+cp "${ROOT}/dashboard/src/UI/ui_manager.h" "${UPSTREAM}/ui_manager.h"
 
 cat > "${UPSTREAM}/dashboard_preview_main.cpp" <<'EOF'
 #include <cstdlib>
@@ -37,7 +37,7 @@ cat > "${UPSTREAM}/dashboard_preview_main.cpp" <<'EOF'
 #include "lvgl/lvgl.h"
 #include "lv_drivers/display/monitor.h"
 #include "lv_drivers/indev/mouse.h"
-#include "UI_ui_manager.h"
+#include "ui_manager.h"
 
 static lv_disp_draw_buf_t draw_buf;
 static lv_color_t *draw_pixels = nullptr;
@@ -113,9 +113,7 @@ set_target_properties(index PROPERTIES
 )
 EOF
 
-# The Arduino compatibility header must be visible to ui_manager.h.
-cp "${UPSTREAM}/Arduino.h" "${UPSTREAM}/Arduino.h"
-sed -i 's/#include "UI\/ui_manager.h"/#include "UI_ui_manager.h"/' "${UPSTREAM}/ui_manager.cpp"
+# The Arduino compatibility header and UI header are in the compiler include root.
 
 # LVGL 8.x monitor dimensions and mouse support.
 if [ -f "${UPSTREAM}/lv_drv_conf.h" ]; then
